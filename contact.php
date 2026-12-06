@@ -23,6 +23,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (trim((string) ($_POST['website'] ?? '')) !== '') {
         $errors[] = 'Unable to process this submission.';
     }
+    if (($_POST['privacy'] ?? '') !== 'accepted') {
+        $errors[] = 'Please accept the contact data-use notice before submitting.';
+    }
     if ($fields['first_name'] === '' || mb_strlen($fields['first_name']) > 80) {
         $errors[] = 'Enter a first name (up to 80 characters).';
     }
@@ -144,7 +147,7 @@ function e(string $value): string
               <textarea class="form-control" id="message" name="message" rows="5" minlength="10" maxlength="5000" required><?= e($fields['message']) ?></textarea>
             </div>
             <div class="form-check mb-3">
-              <input class="form-check-input" type="checkbox" id="privacy" required>
+              <input class="form-check-input" type="checkbox" id="privacy" name="privacy" value="accepted" required>
               <label class="form-check-label" for="privacy">I agree to the contact information being used to respond to this enquiry.</label>
             </div>
             <button class="btn btn-primary w-100" type="submit">Send message</button>
